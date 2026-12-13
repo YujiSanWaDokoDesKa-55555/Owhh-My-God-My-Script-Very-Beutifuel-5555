@@ -21,6 +21,7 @@ PKG_PACKAGES = [
     "clang",
     "python",
     "mpv",
+    "cloudflared",
 ]
 
 PIP_PACKAGES = [
