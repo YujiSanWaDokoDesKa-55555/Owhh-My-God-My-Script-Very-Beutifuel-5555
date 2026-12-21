@@ -22,6 +22,7 @@ PKG_PACKAGES = [
     "python",
     "mpv",
     "cloudflared",
+    "openssh",
 ]
 
 PIP_PACKAGES = [
