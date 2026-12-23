@@ -20,7 +20,7 @@ def main():
     ver = f"{v.major}.{v.minor}"
 
     print(f"{p}[{h}*{p}] Versi Python{h} {ver}")
-    print(f"{p}[{h}*{p}] Script Client Sedang Dijalankan, Tunggu Sebentar{m}...")
+    print(f"{p}[{h}*{p}] Script Client Sedang Dijalankan, Tunggu Sebentar{m}...\n")
 
     print("\033[?25l", end="", flush=True)
 
