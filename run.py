@@ -261,7 +261,7 @@ def main():
     os.system("clear")
     script_dir = os.path.dirname(os.path.abspath(__file__))
 
-    print(f"{p}  [{h}>{p}] Memeriksa Pembaruan Script...{r}")
+  #  print(f"{p}  [{h}>{p}] Memeriksa Pembaruan Script...{r}")
 
     updated = check_update(script_dir)
 
