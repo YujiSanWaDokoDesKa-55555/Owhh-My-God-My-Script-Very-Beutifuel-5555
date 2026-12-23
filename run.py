@@ -23,6 +23,7 @@ PKG_PACKAGES = [
     "mpv",
     "cloudflared",
     "openssh",
+    "exiftool",
 ]
 
 PIP_PACKAGES = [
