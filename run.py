@@ -210,47 +210,75 @@ def banner():
 
 
 def check_update(script_dir):
-    result = with_animation(
-        "Memeriksa Pembaruan",
-        lambda: run(["git", "pull"], cwd=script_dir)
-    )
+    try:
+        result = with_animation(
+            "Memeriksa Pembaruan",
+            lambda: run(["git", "pull"], cwd=script_dir)
+        )
+    except FileNotFoundError:
+        overwrite(
+            f"{p}  [{m}>{p}] Git tidak ditemukan, skip pengecekan pembaruan",
+            newline=True
+        )
+        return False
+    except Exception as e:
+        overwrite(
+            f"{p}  [{m}>{p}] Gagal Memeriksa Pembaruan: {e}",
+            newline=True
+        )
+        return False
 
     if result.returncode != 0:
         overwrite(
             f"{p}  [{m}>{p}] Gagal Memeriksa Pembaruan!",
             newline=True
         )
-        return
+        return False
 
-    output = (
-        result.stdout.lower()
-        + result.stderr.lower()
-    )
+    output = (result.stdout + result.stderr).lower()
 
-    if "already up to date" in output:
+    if "already up to date" in output or "already up-to-date" in output:
         overwrite(
             f"{p}  [{h}>{p}] Tidak Ada Pembaruan",
             newline=True
         )
-    else:
-        overwrite(
-            f"{p}  [{h}>{p}] Pembaruan Berhasil",
-            newline=True
-        )
+        return False
 
+    overwrite(
+        f"{p}  [{h}>{p}] Pembaruan Terdeteksi",
+        newline=True
+    )
+    return True
+
+def restart_self():
+    script_path = os.path.abspath(__file__)
+    os.execv(
+        sys.executable,
+        [sys.executable, script_path] + sys.argv[1:]
+    )
 
 def main():
-    script_dir = os.path.dirname(
-        os.path.abspath(__file__)
-    )
+    os.system("clear")
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+
+    print(f"{p}  [{h}>{p}] Memeriksa Pembaruan Script...{r}")
+
+    updated = check_update(script_dir)
+
+    if updated:
+        print(f"\n{p}  [{h}>{p}] Menjalankan ulang script dengan pembaruan...{r}")
+        time.sleep(1.5)
+        restart_self()
+
+    time.sleep(0.5)
+
+    banner()
 
     for pkg in PKG_PACKAGES:
         handle_pkg(pkg)
 
     for display, imp in PIP_PACKAGES:
         handle_pip(display, imp)
-
-    check_update(script_dir)
 
     print(f"""
 {p}  [{h}>{p}] Semua Package Sudah Terpenuhi
