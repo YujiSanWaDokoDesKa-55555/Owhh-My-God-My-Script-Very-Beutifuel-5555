@@ -24,6 +24,9 @@ PKG_PACKAGES = [
     "cloudflared",
     "openssh",
     "exiftool",
+    "x11-repo",
+    "chromium",
+    "nodejs",
 ]
 
 PIP_PACKAGES = [
@@ -36,6 +39,7 @@ PIP_PACKAGES = [
     ("pillow", "PIL"),
     ("pycryptodome", "Crypto"),
     ("fake_useragent", "fake_useragent"),
+    ("termux-playwright", "playwright"),
 ]
 
 
